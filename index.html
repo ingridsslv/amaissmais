@@ -1,0 +1,29 @@
+<div id="relogio" style="
+  background: #0d1b2a;
+  color: #4cc9f0;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 26px;
+  font-family: Arial;
+  width: 200px;
+  box-shadow: 0 0 10px #4cc9f0;
+">
+  --:--:--
+</div>
+
+<script>
+function atualizarRelogio() {
+  const agora = new Date();
+
+  let horas = agora.getHours().toString().padStart(2, '0');
+  let minutos = agora.getMinutes().toString().padStart(2, '0');
+  let segundos = agora.getSeconds().toString().padStart(2, '0');
+
+  document.getElementById("relogio").innerText =
+    `${horas}:${minutos}:${segundos}`;
+}
+
+setInterval(atualizarRelogio, 1000);
+atualizarRelogio();
+</script>
